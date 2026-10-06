@@ -1,20 +1,26 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
-.pnp.js
+node_modules
+.pnp
+.pnpm.js
 .yarn/install-state.gz
 
 # testing
-/coverage
+coverage
 
 # next.js
-/.next/
-/out/
+.next
+out
 
 # production
-/build
+build
+dist
+
+# cloudflare
+.wrangler
+.open-next
+.vercel.output
 
 # misc
 .DS_Store
@@ -27,6 +33,7 @@ yarn-error.log*
 
 # local env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -34,5 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated content artifacts
+packages/content/generated/
+apps/agent/generated/
 
 .kiro

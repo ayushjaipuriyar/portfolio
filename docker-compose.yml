@@ -4,7 +4,7 @@ services:
   portfolio-website:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: apps/web/Dockerfile
     ports:
       - "3000:3000"
     environment:
@@ -17,12 +17,12 @@ services:
 
   agent-worker:
     build:
-      context: ./agent-worker
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/agent/Dockerfile
     environment:
       - NODE_ENV=production
     env_file:
-      - ./agent-worker/.env.local
+      - ./apps/agent/.env.local
     restart: unless-stopped
 
   # Optional: Redis for caching (if needed)

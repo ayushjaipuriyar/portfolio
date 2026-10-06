@@ -1,0 +1,10 @@
+agent-worker/
+packages/
+apps/agent/
+docs/
+scripts/
+services/
+.turbopack/
+.next/
+node_modules/
+*.md

@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { graphql } from '@octokit/graphql';
 
 const gqlQuery = `
@@ -73,7 +73,7 @@ async function fetchGitHubProjects(login: string, token?: string) {
 
     const projects = repos.map((repo, index) => {
       const technologies = repo.languages.nodes.map((lang) => lang.name);
-      const topics = repo.repositoryTopics.nodes.map((t) => t.topic.name);
+      const _topics = repo.repositoryTopics.nodes.map((t) => t.topic.name);
 
       return {
         id: `project-${index + 1}`,

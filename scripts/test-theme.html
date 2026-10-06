@@ -150,7 +150,7 @@
     </div>
 
     <script>
-      function testLocalStorage() {
+      function _testLocalStorage() {
         const resultDiv = document.getElementById('localStorage-result');
         resultDiv.style.display = 'block';
 
@@ -220,7 +220,7 @@
             `;
       }
 
-      function clearThemePreference() {
+      function _clearThemePreference() {
         localStorage.removeItem('theme');
         alert(
           'Theme preference cleared from localStorage.\nRefresh the portfolio to see system preference applied.'

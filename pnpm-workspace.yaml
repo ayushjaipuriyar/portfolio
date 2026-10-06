@@ -9,6 +9,8 @@ allowBuilds:
   protobufjs: true
   sharp: true
   unrs-resolver: true
+  # workerd is the local Workers runtime used by `wrangler dev` / `wrangler deploy`
+  workerd: true
 
 onlyBuiltDependencies:
   - unrs-resolver

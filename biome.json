@@ -15,6 +15,8 @@
       "!**/node_modules",
       "!**/.wrangler",
       "!**/.open-next",
+      "!**/.vinext",
+      "!**/.cloudflare",
       "!**/generated",
       "!**/pnpm-lock.yaml",
       "!**/next-env.d.ts",

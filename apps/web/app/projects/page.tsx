@@ -18,6 +18,11 @@ export const metadata = {
     url: `${siteUrl}/projects`,
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Projects | Ayush Jaipuriyar',
+    description: 'Browse all projects by Ayush Jaipuriyar - Full Stack Software Engineer',
+  },
 };
 
 export default async function ProjectsPage() {

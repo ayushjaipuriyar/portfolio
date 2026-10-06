@@ -1,7 +1,7 @@
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { portfolioConfig } from '@portfolio/shared';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { Analytics } from '@/components/analytics';
 import { GlobalDockNav } from '@/components/navigation/dock-wrapper';
 import { ThemeProvider } from '@/components/theme-provider';
 import { BackgroundBeams } from '@/components/ui/shadcn-io/background-beams';
@@ -52,15 +52,17 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: portfolioConfig.seo.title,
-    description: portfolioConfig.seo.description,
-    images: [portfolioConfig.seo.ogImage],
-    creator: portfolioConfig.personal.social.twitter
-      ? `@${portfolioConfig.personal.social.twitter.split('/').pop()}`
-      : undefined,
-  },
+  // Page-level metadata supplies its own twitter block, so only fall back to
+  // the site defaults here. Without this every route inherits the homepage
+  // title and description in its card.
+  twitter: portfolioConfig.personal.social.twitter
+    ? {
+        card: 'summary_large_image',
+        creator: `@${portfolioConfig.personal.social.twitter.split('/').pop()}`,
+      }
+    : {
+        card: 'summary_large_image',
+      },
   robots: {
     index: true,
     follow: true,
@@ -124,8 +126,6 @@ export default function RootLayout({
     knowsAbout: portfolioConfig.skills.map((skill) => skill.name),
   };
 
-  const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -153,7 +153,7 @@ export default function RootLayout({
             <VoiceAssistant portfolioData={portfolioConfig} />
           </div>
         </ThemeProvider>
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        <Analytics />
       </body>
     </html>
   );

@@ -1,3 +1,15 @@
+## [1.3.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.2.1...v1.3.0) (2026-12-02)
+
+### ✨ Features
+
+* **content:** add multi-tenant AI work, RAG and event tracking to Seabuddy ([ce9aa37](https://github.com/ayushjaipuriyar/portfolio/commit/ce9aa3797f2f920f87ddab1891c77370028d41cb))
+* deploy to Cloudflare Workers via vinext, swap GA for PostHog ([a673204](https://github.com/ayushjaipuriyar/portfolio/commit/a67320467e2e7150c70e6727d24a3c34037ef469))
+* **seo:** server-render homepage, fix project links and sitemap ([3423ffc](https://github.com/ayushjaipuriyar/portfolio/commit/3423ffc40c6f13fbe02ef0070c2776a566c8f591))
+
+### ⚡ Performance Improvements
+
+* lazy-load the voice assistant so LiveKit leaves the shared bundle ([b0264fd](https://github.com/ayushjaipuriyar/portfolio/commit/b0264fd9929380b7fef2eddd0265fef1fb3134ce))
+
 ## [1.2.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.2.0...v1.2.1) (2025-12-17)
 
 ### 👷 CI/CD

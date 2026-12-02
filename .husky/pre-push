@@ -1,1 +1,4 @@
+# vinext and next build share .next, and the generated .next/types go stale
+# between them. Typecheck a clean tree so the hook is deterministic.
+rm -rf apps/web/.next
 pnpm typecheck && pnpm build

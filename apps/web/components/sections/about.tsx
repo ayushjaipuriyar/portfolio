@@ -91,7 +91,7 @@ export function About({ bio, skills }: AboutProps) {
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2">
                   <span className="text-primary">🎓</span>
-                  <span>Pursuing M.Sc. Computer Science at University of Glasgow</span>
+                  <span>M.Sc. Computer Science, University of Glasgow (2025)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary">🔬</span>

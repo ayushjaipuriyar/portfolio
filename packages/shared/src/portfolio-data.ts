@@ -76,7 +76,7 @@ const portfolioConfig: PortfolioConfig = {
       endDate: '2025-12',
       current: false,
       description:
-        "Pursuing Master's degree in Computer Science with focus on distributed systems, cloud computing, and machine learning.",
+        "Master's degree in Computer Science with focus on distributed systems, cloud computing, and machine learning.",
       achievements: [
         'Specialized in advanced distributed systems and microservices architecture',
         'Research on ML-based network traffic detection in Open RAN systems',

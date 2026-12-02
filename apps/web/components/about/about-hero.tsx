@@ -88,7 +88,7 @@ export function AboutHero({ personalInfo }: AboutHeroProps) {
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary" />
-                <span>Glasgow, UK</span>
+                <span>Bangalore, India</span>
               </div>
             </div>
           </div>

@@ -1,3 +1,13 @@
+## [1.3.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.3.0...v1.3.1) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **ci:** typecheck a clean .next so the pre-push hook stops failing ([da5d9c8](https://github.com/ayushjaipuriyar/portfolio/commit/da5d9c80772ebb21af105c9cfd5b716c88fb4736))
+
+### 👷 CI/CD
+
+* deploy to Cloudflare Workers on push ([e9bee60](https://github.com/ayushjaipuriyar/portfolio/commit/e9bee6071ac28bd72617ab4fdf3fe375013c4b70))
+
 ## [1.3.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.2.1...v1.3.0) (2026-12-02)
 
 ### ✨ Features

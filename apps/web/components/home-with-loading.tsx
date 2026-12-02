@@ -1,23 +1,13 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { LoadingScreen } from '@/components/loading-screen';
 import { OpenToWorkBadge } from '@/components/open-to-work-badge';
+import { ScrollReveal } from '@/components/scroll-reveal';
+import { About } from '@/components/sections/about';
+import ConnectFooter from '@/components/sections/connect-footer';
 import { Hero } from '@/components/sections/hero';
-
-// Lazy load below-the-fold components
-const About = lazy(() =>
-  import('@/components/sections/about').then((mod) => ({ default: mod.About }))
-);
-const Projects = lazy(() =>
-  import('@/components/sections/projects').then((mod) => ({ default: mod.Projects }))
-);
-const ScrollReveal = lazy(() =>
-  import('@/components/scroll-reveal').then((mod) => ({ default: mod.ScrollReveal }))
-);
-const ConnectFooter = lazy(() =>
-  import('@/components/sections/connect-footer').then((mod) => ({ default: mod.default }))
-);
+import { Projects } from '@/components/sections/projects';
 
 interface HomeWithLoadingProps {
   personalInfo: {
@@ -30,38 +20,27 @@ interface HomeWithLoadingProps {
   projects: any[];
 }
 
+// Sections are imported statically, not with lazy(): crawlers that don't run
+// JavaScript (GPTBot, ClaudeBot, PerplexityBot) only ever see the server HTML.
 export function HomeWithLoading({ personalInfo, skills, projects }: HomeWithLoadingProps) {
   const [showLoading, setShowLoading] = useState(true);
-  const [mounted, setMounted] = useState(false);
 
-  // Check sessionStorage after mount to avoid hydration mismatch
+  // Skip the intro for repeat visitors. Runs after hydration so the server HTML
+  // always contains the page content.
   useEffect(() => {
-    setMounted(true);
-    if (typeof window !== 'undefined') {
-      const hasVisited = sessionStorage.getItem('hasVisited');
-      if (hasVisited) {
-        setShowLoading(false);
-      }
-    }
+    if (sessionStorage.getItem('hasVisited')) setShowLoading(false);
   }, []);
 
   const handleLoadingComplete = () => {
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('hasVisited', 'true');
-    }
+    sessionStorage.setItem('hasVisited', 'true');
     setShowLoading(false);
   };
-
-  // Prevent hydration mismatch by not rendering until mounted
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <>
       {showLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
-      <div className={showLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-500'}>
+      <div>
         <OpenToWorkBadge />
         <main id="main-content">
           <Hero

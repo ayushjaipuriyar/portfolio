@@ -110,21 +110,28 @@ const portfolioConfig: PortfolioConfig = {
       endDate: '',
       current: true,
       description:
-        'Full-stack engineer building scalable shipping platform solutions with AI and multi-tenant architecture.',
+        'Led a three-person team delivering a maritime crew wellbeing and ship-management platform end to end — Expo/React Native client, Express backend, React admin console and Cloudflare Workers services.',
       achievements: [
-        'Architected a RAG-based AI assistant using Cloudflare AutoRAG, Workers, and Hono, enabling ~300 DAU to query policy documents instantly, cutting average manual lookup time by ~70%',
-        'Engineered a coin-based gamification system (tasks, events, streaks) that grew DAU by ~20% (from ~250 to ~300 active users) within 60 days of launch',
-        'Designed a multi-tenant platform architecture with per-tenant isolated databases and async PDF ingestion pipelines (CF Queues, R2, KV), enabling onboarding of multiple shipping companies with zero cross-tenant data leakage',
-        'Optimized backend and database query plans, reducing P50 API latency from 320ms to 140ms (56% improvement) and improving throughput under peak load',
-        'Shipped a React Native app (iOS/Android) with social feed, events, and real-time group chat via WebSockets, serving 1,000+ users with support for 200+ concurrent connections',
+        'Own end-to-end delivery of a maritime crew wellbeing platform serving ~3,000 seafarers across 33 shipping companies: Expo/React Native app, Express/PostgreSQL backend, React admin console, and Cloudflare Workers services',
+        'Fixed a notification write explosion: duplicate notifications were being created for the same event, and the table had grown to 9.4M rows (9.5GB, peaking at 2.36M inserts/month). Removed the duplicate creation, redesigned the read-tracking path so unread counts no longer require expensive counting queries, and bounded fan-out (200-recipient push cap)',
+        'Rebuilt chat from scratch for ship-scoped communities: rooms, reactions, read receipts, and presence on Redis with a 45s TTL instead of per-socket state. Scaled Socket.IO with the Redis adapter and diagnosed a silent SSE outage caused by edge 30s stream termination',
+        'Built the social feed (media carousels, threaded comments, likes, saves) with a SQL ranking engine over engagement, dwell quality, and author diversity, and session-cursor pagination so ranked feeds stay stable under concurrent inserts. Chose in-database scoring over an ML service to keep latency and infra cost low at this scale',
+        'Designed a server-side AI layer: a provider router over OpenAI, Azure, and Cloudflare with a circuit breaker and per-call cost tracking, so a provider outage degrades instead of failing requests, plus an 18-check moderation pipeline with per-tenant limits',
+        'Shipped a standalone Better Auth service on Cloudflare D1 (OAuth/OIDC, passkeys, TOTP, magic links, Turnstile) with a transparent bcrypt → scrypt rehash on next login, so no forced password resets',
+        'Shipped product surfaces end to end: a survey product (targeting rules, 15 answer types, scheduling, per-question analytics), the full event lifecycle (approvals, rosters, attendance, tenant-scoped analytics), the coin/points economy with leaderboards, and wellbeing features (mood tracking, helpline surfacing, OPM/MBTI assessments, an operator risk view)',
+        'Optimised the mobile app for weak connectivity: FlashList recycling, client-side WebP compression, presigned direct-to-storage uploads, and CDN-warmed thumbnails',
+        'Established team engineering standards (Conventional Commits, semantic-release, a fingerprint-gated EAS pipeline that blocks OTA publishes on a runtime fingerprint mismatch) and wrote the PRDs, a REST API audit, and architecture research for chat, presence/read performance, and feed design',
       ],
       technologies: [
         'React Native',
+        'Expo',
+        'Express',
         'Cloudflare Workers',
-        'Hono',
+        'D1',
         'PostgreSQL',
         'Redis',
-        'WebSockets',
+        'BullMQ',
+        'Socket.IO',
       ],
     },
     {
@@ -204,6 +211,26 @@ const portfolioConfig: PortfolioConfig = {
   ],
 
   projects: [
+    {
+      id: 'project-0',
+      title: 'ConvoDeck — Self-Hosted WhatsApp + AI Platform',
+      description:
+        "Built a license-based WhatsApp Business + AI platform that deploys into the customer's own Cloudflare account with one command (npx convodeck init): a Hono Worker with Meta webhook signature verification, two-way inbox, queue-driven AI replies and fan-out, and cron health/license checks, plus a React 19 dashboard served as Worker static assets. Meta bills the customer directly, so the platform takes 0% markup.",
+      image: '/images/projects/default.webp',
+      technologies: [
+        'TypeScript',
+        'Cloudflare Workers',
+        'Hono',
+        'D1',
+        'Queues',
+        'R2',
+        'React 19',
+        'Vite',
+        'WhatsApp Cloud API',
+      ],
+      liveUrl: 'https://convodeck.ayushjaipuriyar.com',
+      featured: true,
+    },
     {
       id: 'project-1',
       title: 'LeetCode MCP Server',

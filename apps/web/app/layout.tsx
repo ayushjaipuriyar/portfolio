@@ -79,7 +79,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
@@ -108,32 +107,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // JSON-LD structured data for Person schema
+  // JSON-LD structured data for the site. Google only reads WebSite for the
+  // site name; the Person lives in ProfilePage markup on /about.
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: portfolioConfig.personal.name,
-    jobTitle: portfolioConfig.personal.tagline,
-    description: portfolioConfig.personal.bio,
+    '@type': 'WebSite',
+    name: `${portfolioConfig.personal.name} — Portfolio`,
+    alternateName: portfolioConfig.personal.name,
     url: siteUrl,
-    email: portfolioConfig.personal.email,
-    image: `${siteUrl}${portfolioConfig.personal.avatar}`,
-    sameAs: [
-      portfolioConfig.personal.social.github,
-      portfolioConfig.personal.social.linkedin,
-      portfolioConfig.personal.social.twitter,
-    ].filter(Boolean),
-    knowsAbout: portfolioConfig.skills.map((skill) => skill.name),
+    inLanguage: 'en',
   };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          type="text/css"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

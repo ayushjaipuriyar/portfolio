@@ -27,6 +27,7 @@ export interface Project {
   tags?: string[];
   liveUrl?: string;
   githubUrl?: string;
+  isPrivate?: boolean;
   featured?: boolean;
   updatedAt?: string;
   stargazerCount?: number;
@@ -199,6 +200,13 @@ export function Projects({ projects, showViewAll = false, limit }: ProjectsProps
   );
 }
 
+// Private repos and non-GitHub projects have no detail page of their own, so
+// point the card at wherever the project actually lives.
+function getProjectHref(project: Project): string {
+  if (project.slug && !project.isPrivate) return `/projects/${project.slug}`;
+  return project.liveUrl || project.githubUrl || '/projects';
+}
+
 function ProjectCard({ project }: { project: Project }) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -213,7 +221,10 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Stretched link for card navigation */}
       <Link
-        href={`/projects/${project.slug || project.id}`}
+        href={getProjectHref(project)}
+        {...(getProjectHref(project).startsWith('http')
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
         className="after:absolute after:inset-0 after:z-0"
         aria-label={`View ${project.title} details`}
       >

@@ -11,6 +11,7 @@ const gqlQuery = `
             url
             homepageUrl
             isFork
+            isPrivate
             updatedAt
             stargazerCount
             owner {
@@ -86,6 +87,7 @@ const projectDetailQuery = `
       url
       homepageUrl
       isFork
+      isPrivate
       createdAt
       updatedAt
       pushedAt
@@ -192,6 +194,7 @@ interface GitHubRepo {
   url: string;
   homepageUrl: string | null;
   isFork: boolean;
+  isPrivate: boolean;
   updatedAt: string;
   stargazerCount: number;
   owner: {
@@ -231,6 +234,7 @@ interface ProjectDetailResponse {
     url: string;
     homepageUrl: string | null;
     isFork: boolean;
+    isPrivate: boolean;
     createdAt: string;
     updatedAt: string;
     pushedAt: string;
@@ -315,6 +319,7 @@ export interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  isPrivate?: boolean;
   featured?: boolean;
   updatedAt?: string;
   stargazerCount?: number;
@@ -422,6 +427,7 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         tags: tags,
         liveUrl: repo.homepageUrl || undefined,
         githubUrl: repo.url,
+        isPrivate: repo.isPrivate,
         featured: index < 3,
         updatedAt: repo.updatedAt,
         stargazerCount: repo.stargazerCount,
@@ -457,7 +463,11 @@ export async function fetchAllGitHubProjects(): Promise<Project[]> {
       n: limit,
     });
 
-    const repos = response.user.repositories.nodes.filter((repo) => !repo.isFork);
+    // Repos in this list can belong to another owner (org repos the account can
+    // push to). They have no page under /projects, so keep them out of the sitemap.
+    const repos = response.user.repositories.nodes.filter(
+      (repo) => !repo.isFork && repo.owner.login === username
+    );
 
     const projects: Project[] = repos.map((repo) => {
       const technologies = repo.languages.nodes.map((lang) => lang.name);
@@ -511,7 +521,7 @@ export async function fetchProjectBySlug(slug: string): Promise<ProjectDetail | 
 
     const repo = response.repository;
 
-    if (!repo || repo.isFork) {
+    if (!repo || repo.isFork || repo.isPrivate) {
       return null;
     }
 

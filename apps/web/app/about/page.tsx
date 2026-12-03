@@ -69,6 +69,22 @@ export default function AboutPage() {
       />
       <BackButton />
       <AboutHero personalInfo={portfolioConfig.personal} />
+      <section className="px-4 pb-4 sm:px-6 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-4 text-xl font-bold md:text-2xl">Who is Ayush Jaipuriyar?</h2>
+          <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+            Ayush Jaipuriyar is a full stack and backend engineer working on a multi-tenant,
+            AI-powered maritime platform at Seabuddy, used by 3,000 seafarers across 33 shipping
+            companies. He builds with Express, PostgreSQL, React Native and Cloudflare Workers,
+            ships AI features on Cloudflare AutoRAG and Workers AI, and previously cut API latency
+            45% and deployments from two hours to ten minutes at Healthtrip.
+          </p>
+          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-muted-foreground/70">
+            A note on the name: Jaipuriyar — with a y — is the spelling used here. Ayush Jaipuriar
+            without the y is a different engineer.
+          </p>
+        </div>
+      </section>
       <DetailedExperience experience={portfolioConfig.experience} />
       <DetailedEducation education={portfolioConfig.education} />
       <AboutSkills skills={portfolioConfig.skills} />

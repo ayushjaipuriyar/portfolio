@@ -1,3 +1,10 @@
+## [1.4.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.3.1...v1.4.0) (2026-12-03)
+
+### ✨ Features
+
+* **about:** answer-first intro and a note on the name ([670f67d](https://github.com/ayushjaipuriyar/portfolio/commit/670f67db17ebba9dda77c4fb5a0d15bdce56760a))
+* **content:** add missing Seabuddy modules to the experience ([4e0cc66](https://github.com/ayushjaipuriyar/portfolio/commit/4e0cc66a1fcc6568ad01e42e1246f3b0b9b2c46c))
+
 ## [1.3.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.3.0...v1.3.1) (2026-12-02)
 
 ### 🐛 Bug Fixes

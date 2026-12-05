@@ -1,0 +1,22 @@
+# Ayush Jaipuriyar — Full Stack Software Engineer
+
+> Portfolio of Ayush Jaipuriyar, a full stack software engineer specialising in distributed systems, microservices and cloud infrastructure (TypeScript, React, NestJS, AWS, Docker, Kubernetes). Currently a Software Engineer at Seabuddy.
+
+URL: https://ayushjaipuriyar.com
+Résumé (PDF): https://ayushjaipuriyar.com/api/resume
+
+## Pages
+- About — /about: background, experience, education and skills.
+- Projects — /projects: project list with descriptions, tech stacks and links.
+- Project detail — /projects/<slug>: one page per project.
+- Sitemap — /sitemap.xml: every URL.
+- Robots — /robots.txt
+
+## Selected projects
+- ConvoDeck — self-hosted WhatsApp Business + AI platform on Cloudflare Workers: https://convodeck.ayushjaipuriyar.com
+- ColorCraft — Tailwind CSS colour generator and accessibility toolkit: https://colorcraft.ayushjaipuriyar.com
+- LeetCode MCP Server — MCP server with 15+ tools: https://github.com/ayushjaipuriyar/leetcode-mcpserver
+
+## Contact
+- GitHub: https://github.com/ayushjaipuriyar
+- LinkedIn: https://www.linkedin.com/in/ayushjaipuriyar

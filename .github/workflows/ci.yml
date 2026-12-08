@@ -51,7 +51,9 @@ jobs:
         run: pnpm run lint
 
       - name: Run TypeScript type check
-        run: pnpm exec tsc --noEmit
+        # Per-package tsc, so each app resolves its own tsconfig paths ("@/*").
+        # A root-level tsc compiled apps/web against the root tsconfig and failed on every "@/" import.
+        run: pnpm run typecheck
 
       - name: Build project
         run: pnpm run build

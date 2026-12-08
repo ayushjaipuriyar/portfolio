@@ -153,6 +153,23 @@ const portfolioConfig: PortfolioConfig = {
     },
     {
       id: 'exp-2',
+      company: 'University of Glasgow',
+      position: 'Research Assistant',
+      location: 'Glasgow, UK',
+      startDate: '2025-09',
+      endDate: '2025-11',
+      current: false,
+      description:
+        'Research on timing-based attack surfaces in 4G/5G and O-RAN, assessing how synchronisation weaknesses can be turned into denial of service, device localisation or slice misattribution.',
+      achievements: [
+        'Surveyed timing-based attack surfaces across 4G/5G and O-RAN: PTP/S-plane synchronisation (spoofing, replay, delay manipulation) and low-layer timing leaks (RACH and timing advance, paging, DCI side channels)',
+        'Compiled and cross-checked a threat matrix from 10+ peer-reviewed and preprint sources (NDSS, IEEE MASS, IEEE OJ-COMS, ETSI TR 104 106), recording each claimed attack’s reported impact — e.g. O-RAN base station failure within 2s, 96% device localisation at 20m, 95% throughput loss',
+        'Proposed a detection approach reusing Near-RT RIC xApp telemetry: ML over fronthaul timing data to flag PTP synchronisation anomalies, following the >97.5% detection accuracy reported for sync-plane monitoring',
+      ],
+      technologies: ['O-RAN', '5G NR', 'IEEE 1588 PTP', 'Near-RT RIC', 'Network Security'],
+    },
+    {
+      id: 'exp-3',
       company: 'Healthtrip',
       position: 'Full Stack Software Engineer',
       location: 'Noida, India',

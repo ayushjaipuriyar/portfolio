@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.5.0...v1.6.0) (2026-12-08)
+
+### ✨ Features
+
+* **experience:** add University of Glasgow research assistantship ([5ee884f](https://github.com/ayushjaipuriyar/portfolio/commit/5ee884f94ab22d4fb57d6ff95211f76c6e4df958))
+
 ## [1.5.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.4.0...v1.5.0) (2026-12-08)
 
 ### ✨ Features

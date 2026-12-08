@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.0...v1.6.1) (2026-12-08)
+
+### 🐛 Bug Fixes
+
+* **seo:** publish content signals in robots.txt ([85af3f4](https://github.com/ayushjaipuriyar/portfolio/commit/85af3f43fd5aee58fb23fab73dd63139a12d6c7b))
+
 ## [1.6.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.5.0...v1.6.0) (2026-12-08)
 
 ### ✨ Features

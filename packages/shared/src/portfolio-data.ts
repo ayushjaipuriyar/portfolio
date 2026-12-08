@@ -15,7 +15,7 @@ const portfolioConfig: PortfolioConfig = {
       linkedin: 'https://linkedin.com/in/ayushjaipuriyar',
       twitter: '',
       meetingLink: 'https://cal.com/ayushjaipuriyar/15min',
-      resumeLink: '/api/resume',
+      resumeLink: '/resume',
     },
   },
 

@@ -1,3 +1,9 @@
+## [1.6.2](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.1...v1.6.2) (2026-12-08)
+
+### 👷 CI/CD
+
+* typecheck each package so @/ paths resolve ([6c186ce](https://github.com/ayushjaipuriyar/portfolio/commit/6c186ce2188bb1647c6a7f7f7fc9e2f56e781af0))
+
 ## [1.6.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.0...v1.6.1) (2026-12-08)
 
 ### 🐛 Bug Fixes

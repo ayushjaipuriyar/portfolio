@@ -1,3 +1,13 @@
+## [1.5.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.4.0...v1.5.0) (2026-12-08)
+
+### ✨ Features
+
+* **resume:** publish an indexable HTML résumé at /resume ([085a685](https://github.com/ayushjaipuriyar/portfolio/commit/085a685482612c06b40db2777f16f2ce10158241))
+
+### 📚 Documentation
+
+* **seo:** add llms.txt for AI crawlers ([7cb3628](https://github.com/ayushjaipuriyar/portfolio/commit/7cb362861fad67f04177369781d136088127d9c7))
+
 ## [1.4.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.3.1...v1.4.0) (2026-12-03)
 
 ### ✨ Features

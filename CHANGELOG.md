@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.2...v1.7.0) (2026-12-08)
+
+### ✨ Features
+
+* **brand:** BIMI-compliant domain logo SVG ([3aa3dc5](https://github.com/ayushjaipuriyar/portfolio/commit/3aa3dc51e931ab2f1a0f4455e14471c44b87cacb))
+
 ## [1.6.2](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.1...v1.6.2) (2026-12-08)
 
 ### 👷 CI/CD

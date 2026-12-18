@@ -418,6 +418,11 @@ function getRepoImageUrl(
 ): string {
   if (hasPreview) {
     // HEAD = repo default branch (ColorCraft's is dev, not main).
+    // Private repos can't serve raw files publicly, so their preview is
+    // hosted on this site instead (apps/web/public/images/projects).
+    if (isPrivate) {
+      return `/images/projects/${repoName}-preview.png`;
+    }
     return `https://github.com/${owner}/${repoName}/raw/HEAD/assets/preview.png`;
   }
   // GitHub's generated share card beats a placeholder for public repos.

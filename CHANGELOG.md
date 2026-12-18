@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.9.0...v1.9.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **projects:** resolve README relative links and plain-text release notes ([b98f37d](https://github.com/ayushjaipuriyar/portfolio/commit/b98f37d66f05e40208c0050aba438adc01baa533))
+
 ## [1.9.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.8.1...v1.9.0) (2026-12-18)
 
 ### ✨ Features

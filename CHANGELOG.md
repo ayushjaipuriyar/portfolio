@@ -1,3 +1,9 @@
+## [1.8.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.8.0...v1.8.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **projects:** resolve repo preview from the default branch ([45701b3](https://github.com/ayushjaipuriyar/portfolio/commit/45701b35b25eb4c411668bd6c695ce051a073ba0))
+
 ## [1.8.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.7.0...v1.8.0) (2026-12-18)
 
 ### ✨ Features

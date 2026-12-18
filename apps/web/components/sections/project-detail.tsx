@@ -54,7 +54,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             </TabsList>
 
             <TabsContent value="readme" className="mt-6">
-              <ReadmeSection readme={project.readme} />
+              <ReadmeSection readme={project.readme} repoUrl={project.githubUrl} />
             </TabsContent>
 
             <TabsContent value="screenshots" className="mt-6">
@@ -132,7 +132,7 @@ function ProjectHeader({ project }: { project: ProjectDetail }) {
   );
 }
 
-function ReadmeSection({ readme }: { readme: string | null }) {
+function ReadmeSection({ readme, repoUrl }: { readme: string | null; repoUrl?: string }) {
   if (!readme) {
     return (
       <Card>
@@ -152,7 +152,7 @@ function ReadmeSection({ readme }: { readme: string | null }) {
         <CardTitle>README</CardTitle>
       </CardHeader>
       <CardContent>
-        <MarkdownRenderer content={readme} />
+        <MarkdownRenderer content={readme} repoUrl={repoUrl} />
       </CardContent>
     </Card>
   );
@@ -440,7 +440,13 @@ function LatestRelease({
             </span>
           </div>
           {release.description && (
-            <p className="text-sm text-muted-foreground">{release.description}</p>
+            <p className="line-clamp-3 text-sm text-muted-foreground">
+              {release.description
+                .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+                .replace(/[#*_`>]+/g, '')
+                .replace(/\s+/g, ' ')
+                .trim()}
+            </p>
           )}
           <a href={release.url} target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="w-full">

@@ -9,26 +9,40 @@ import 'highlight.js/styles/github-dark.css';
 interface MarkdownRendererProps {
   content: string;
   className?: string;
+  /** Repo URL (e.g. https://github.com/owner/repo) to resolve relative links and images. */
+  repoUrl?: string;
 }
 
-export function MarkdownRenderer({ content, className = '' }: MarkdownRendererProps) {
+function resolveRelative(base: string | undefined, path: string, kind: 'link' | 'image'): string {
+  if (!base || !path || /^(https?:|mailto:|#)/.test(path)) return path;
+  const clean = path.replace(/^\.\//, '');
+  return `${base}/${kind === 'image' ? 'raw' : 'blob'}/HEAD/${clean}`;
+}
+
+export function MarkdownRenderer({ content, className = '', repoUrl }: MarkdownRendererProps) {
   return (
     <div className={`prose prose-slate dark:prose-invert max-w-none ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight, rehypeRaw]}
         components={{
-          a: ({ node, ...props }) => (
+          a: ({ node, href, ...props }) => (
             <a
               {...props}
+              href={resolveRelative(repoUrl, href ?? '', 'link')}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
             />
           ),
-          img: ({ node, ...props }) => (
+          img: ({ node, src, ...props }) => (
             // biome-ignore lint/a11y/useAltText: alt text comes from the markdown source via props
-            <img {...props} className="rounded-lg shadow-md" loading="lazy" />
+            <img
+              {...props}
+              src={typeof src === 'string' ? resolveRelative(repoUrl, src, 'image') : src}
+              className="rounded-lg shadow-md"
+              loading="lazy"
+            />
           ),
           code: ({ node, inline, className, children, ...props }: any) =>
             inline ? (

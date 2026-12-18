@@ -417,7 +417,8 @@ function getRepoImageUrl(
   isPrivate?: boolean
 ): string {
   if (hasPreview) {
-    return `https://raw.githubusercontent.com/${owner}/${repoName}/main/assets/preview.png`;
+    // HEAD = repo default branch (ColorCraft's is dev, not main).
+    return `https://github.com/${owner}/${repoName}/raw/HEAD/assets/preview.png`;
   }
   // GitHub's generated share card beats a placeholder for public repos.
   // Private repos only get the owner avatar there, so skip those.

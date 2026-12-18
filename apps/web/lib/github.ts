@@ -12,6 +12,7 @@ const gqlQuery = `
             homepageUrl
             isFork
             isPrivate
+            openGraphImageUrl
             updatedAt
             stargazerCount
             owner {
@@ -51,6 +52,7 @@ const allReposQuery = `
           url
           homepageUrl
           isFork
+          openGraphImageUrl
           updatedAt
           stargazerCount
           owner {
@@ -88,6 +90,7 @@ const projectDetailQuery = `
       homepageUrl
       isFork
       isPrivate
+      openGraphImageUrl
       createdAt
       updatedAt
       pushedAt
@@ -195,6 +198,7 @@ interface GitHubRepo {
   homepageUrl: string | null;
   isFork: boolean;
   isPrivate: boolean;
+  openGraphImageUrl: string;
   updatedAt: string;
   stargazerCount: number;
   owner: {
@@ -235,6 +239,7 @@ interface ProjectDetailResponse {
     homepageUrl: string | null;
     isFork: boolean;
     isPrivate: boolean;
+    openGraphImageUrl: string;
     createdAt: string;
     updatedAt: string;
     pushedAt: string;
@@ -366,10 +371,33 @@ export interface ProjectDetail extends Project {
 
 const DEFAULT_PROJECT_IMAGE = '/images/projects/default.webp';
 
+// Repo-name words that need exact casing instead of Capitalized.
+const TITLE_WORDS: Record<string, string> = {
+  animepahe: 'AnimePahe',
+  github: 'GitHub',
+  oklch: 'OKLCH',
+  api: 'API',
+  cli: 'CLI',
+  dl: 'DL',
+  gui: 'GUI',
+  mcp: 'MCP',
+  css: 'CSS',
+  html: 'HTML',
+  js: 'JS',
+  ts: 'TS',
+  sql: 'SQL',
+  sdk: 'SDK',
+  ui: 'UI',
+  ai: 'AI',
+  llm: 'LLM',
+  http: 'HTTP',
+  rest: 'REST',
+};
+
 function formatTitle(repoName: string): string {
   return repoName
     .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => TITLE_WORDS[word.toLowerCase()] ?? word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
@@ -381,9 +409,20 @@ export function slugToRepoName(slug: string): string {
   return slug;
 }
 
-function getRepoImageUrl(owner: string, repoName: string, hasPreview: boolean): string {
+function getRepoImageUrl(
+  owner: string,
+  repoName: string,
+  hasPreview: boolean,
+  openGraphImageUrl?: string,
+  isPrivate?: boolean
+): string {
   if (hasPreview) {
     return `https://raw.githubusercontent.com/${owner}/${repoName}/main/assets/preview.png`;
+  }
+  // GitHub's generated share card beats a placeholder for public repos.
+  // Private repos only get the owner avatar there, so skip those.
+  if (openGraphImageUrl && !isPrivate) {
+    return openGraphImageUrl;
   }
   return DEFAULT_PROJECT_IMAGE;
 }
@@ -422,7 +461,13 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         slug: generateSlug(repo.name),
         title: formatTitle(repo.name),
         description: repo.description || 'No description available',
-        image: getRepoImageUrl(repo.owner.login, repo.name, hasPreview),
+        image: getRepoImageUrl(
+          repo.owner.login,
+          repo.name,
+          hasPreview,
+          repo.openGraphImageUrl,
+          repo.isPrivate
+        ),
         technologies: technologies.slice(0, 5),
         tags: tags,
         liveUrl: repo.homepageUrl || undefined,
@@ -479,7 +524,13 @@ export async function fetchAllGitHubProjects(): Promise<Project[]> {
         slug: generateSlug(repo.name),
         title: formatTitle(repo.name),
         description: repo.description || 'No description available',
-        image: getRepoImageUrl(repo.owner.login, repo.name, hasPreview),
+        image: getRepoImageUrl(
+          repo.owner.login,
+          repo.name,
+          hasPreview,
+          repo.openGraphImageUrl,
+          repo.isPrivate
+        ),
         technologies: technologies,
         tags: tags,
         liveUrl: repo.homepageUrl || undefined,
@@ -564,7 +615,13 @@ export async function fetchProjectBySlug(slug: string): Promise<ProjectDetail | 
       owner: repo.owner.login,
       title: formatTitle(repo.name),
       description: repo.description || 'No description available',
-      image: getRepoImageUrl(repo.owner.login, repo.name, hasPreview),
+      image: getRepoImageUrl(
+        repo.owner.login,
+        repo.name,
+        hasPreview,
+        repo.openGraphImageUrl,
+        repo.isPrivate
+      ),
 
       // URLs
       githubUrl: repo.url,

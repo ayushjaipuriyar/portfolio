@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.8.1...v1.9.0) (2026-12-18)
+
+### ✨ Features
+
+* **projects:** host preview cards for private repos ([58b9ff6](https://github.com/ayushjaipuriyar/portfolio/commit/58b9ff6e5e5c195366d3e870d78704cf9c76d53e))
+
 ## [1.8.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.8.0...v1.8.1) (2026-12-18)
 
 ### 🐛 Bug Fixes

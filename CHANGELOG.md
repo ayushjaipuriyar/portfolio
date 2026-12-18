@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.7.0...v1.8.0) (2026-12-18)
+
+### ✨ Features
+
+* **projects:** fall back to GitHub's share card image and keep acronyms in titles ([cd85c00](https://github.com/ayushjaipuriyar/portfolio/commit/cd85c000b158f618fbb2a17df5281063f00657cb))
+
 ## [1.7.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.6.2...v1.7.0) (2026-12-08)
 
 ### ✨ Features

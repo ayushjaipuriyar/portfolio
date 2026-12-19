@@ -1,5 +1,14 @@
 import { portfolioConfig } from '@portfolio/shared';
-import { Calendar, Github, Linkedin, type LucideIcon, Mail } from 'lucide-react';
+import {
+  BookOpen,
+  Calendar,
+  Github,
+  Linkedin,
+  type LucideIcon,
+  Mail,
+  MessageSquare,
+  Palette,
+} from 'lucide-react';
 
 export interface Connection {
   name: string;
@@ -83,6 +92,67 @@ export function getConnections(): Connection[] {
       particleColor: '#0a66c2', // LinkedIn blue
     },
   ];
+
+  // Subdomain sites
+  connections.push(
+    {
+      name: 'UI Standards Library',
+      icon: BookOpen,
+      href: 'https://ui.ayushjaipuriyar.com',
+      label: 'Design guidelines',
+      description: 'Nine design systems, documented',
+      color: 'bg-card',
+      hoverStyles: {
+        light: {
+          backgroundColor: 'rgb(239 246 255 / 0.8)',
+          borderColor: 'rgb(147 197 253)',
+        },
+        dark: {
+          backgroundColor: 'rgb(30 58 138 / 0.3)',
+          borderColor: 'rgb(59 130 246 / 0.7)',
+        },
+      },
+      particleColor: '#4d8dff',
+    },
+    {
+      name: 'ColorCraft',
+      icon: Palette,
+      href: 'https://colorcraft.ayushjaipuriyar.com',
+      label: 'ColorCraft',
+      description: 'Visit the site',
+      color: 'bg-card',
+      hoverStyles: {
+        light: {
+          backgroundColor: 'rgb(255 251 235 / 0.8)',
+          borderColor: 'rgb(252 211 77)',
+        },
+        dark: {
+          backgroundColor: 'rgb(120 53 15 / 0.3)',
+          borderColor: 'rgb(245 158 11 / 0.7)',
+        },
+      },
+      particleColor: '#f59e0b',
+    },
+    {
+      name: 'ConvoDeck',
+      icon: MessageSquare,
+      href: 'https://convodeck.ayushjaipuriyar.com',
+      label: 'ConvoDeck',
+      description: 'Self-hosted WhatsApp + AI platform',
+      color: 'bg-card',
+      hoverStyles: {
+        light: {
+          backgroundColor: 'rgb(236 253 245 / 0.8)',
+          borderColor: 'rgb(134 239 172)',
+        },
+        dark: {
+          backgroundColor: 'rgb(20 83 45 / 0.3)',
+          borderColor: 'rgb(34 197 94 / 0.7)',
+        },
+      },
+      particleColor: '#25d366',
+    }
+  );
 
   // Add meeting link if available
   if (social.meetingLink) {

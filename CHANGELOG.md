@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.9.1...v1.10.0) (2026-12-19)
+
+### ✨ Features
+
+* **web:** link subdomain sites in connections ([03f73e0](https://github.com/ayushjaipuriyar/portfolio/commit/03f73e0902d53b9aafc6e53f5b0d5c012d4eb302))
+
 ## [1.9.1](https://github.com/ayushjaipuriyar/portfolio/compare/v1.9.0...v1.9.1) (2026-12-18)
 
 ### 🐛 Bug Fixes

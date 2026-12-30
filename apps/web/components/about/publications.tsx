@@ -18,6 +18,11 @@ export function Publications() {
         'Research on advanced image encryption techniques combining chaotic maps and DNA encoding for secure data transmission.',
       doi: '10.1007/s11042-025-20851-w',
       link: 'https://doi.org/10.1007/s11042-025-20851-w',
+      scholar:
+        'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=vWgs-TsAAAAJ&citation_for_view=vWgs-TsAAAAJ:u5HHmVD_uO8C',
+      semanticScholar:
+        'https://www.semanticscholar.org/paper/7597978f463f52c12812af6278119622f24c3229',
+      orcidProfile: 'https://orcid.org/0009-0003-4532-2708',
     },
   ];
 
@@ -83,6 +88,32 @@ export function Publications() {
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}
+                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                    <a
+                      href={pub.scholar}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      Google Scholar
+                    </a>
+                    <a
+                      href={pub.semanticScholar}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      Semantic Scholar
+                    </a>
+                    <a
+                      href={pub.orcidProfile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      ORCID
+                    </a>
+                  </p>
                 </div>
               </div>
             </div>

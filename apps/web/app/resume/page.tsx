@@ -37,7 +37,13 @@ export default function ResumePage() {
       email: personal.email,
       url: `${siteUrl}/resume`,
       image: `${siteUrl}${personal.avatar}`,
-      sameAs: [personal.social.github, personal.social.linkedin].filter(Boolean),
+      sameAs: [
+        personal.social.github,
+        personal.social.linkedin,
+        personal.social.scholar,
+        personal.social.orcid,
+        personal.social.semanticScholar,
+      ].filter(Boolean),
       knowsAbout: skills.map((skill) => skill.name),
       alumniOf: education.map((e) => ({
         '@type': 'CollegeOrUniversity',

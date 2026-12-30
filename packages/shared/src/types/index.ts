@@ -5,6 +5,9 @@ export interface SocialLinks {
   github?: string;
   linkedin?: string;
   twitter?: string;
+  scholar?: string;
+  orcid?: string;
+  semanticScholar?: string;
   email?: string;
   meetingLink?: string;
   resumeLink?: string;

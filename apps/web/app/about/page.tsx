@@ -44,9 +44,14 @@ export default function AboutPage() {
       image: `${siteUrl}${personal.avatar}`,
       email: personal.email,
       jobTitle: personal.tagline,
-      sameAs: [personal.social.github, personal.social.linkedin, personal.social.twitter].filter(
-        Boolean
-      ),
+      sameAs: [
+        personal.social.github,
+        personal.social.linkedin,
+        personal.social.twitter,
+        personal.social.scholar,
+        personal.social.orcid,
+        personal.social.semanticScholar,
+      ].filter(Boolean),
       knowsAbout: skills.map((skill) => skill.name),
       ...(currentRole && {
         worksFor: {

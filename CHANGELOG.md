@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.12.0...v1.13.0) (2026-12-30)
+
+### ✨ Features
+
+* **web:** add name spelling variants as alternateName ([96c2687](https://github.com/ayushjaipuriyar/portfolio/commit/96c26871429da614b82b63db27f99f503667f472))
+
 ## [1.12.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.11.0...v1.12.0) (2026-12-30)
 
 ### ✨ Features

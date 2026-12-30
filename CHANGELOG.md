@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.11.0...v1.12.0) (2026-12-30)
+
+### ✨ Features
+
+* **web:** link academic profiles in schema and publications ([2ba48ac](https://github.com/ayushjaipuriyar/portfolio/commit/2ba48ac727b5158985a93f01a9a92ab276f7d6a5))
+
 ## [1.11.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.10.0...v1.11.0) (2026-12-30)
 
 ### ✨ Features

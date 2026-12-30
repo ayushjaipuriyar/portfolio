@@ -75,7 +75,7 @@ export default function ResumePage() {
         <a className="text-primary underline" href={personal.social.linkedin}>
           LinkedIn
         </a>
-        <a className="text-primary underline" href="/api/resume">
+        <a className="text-primary underline" href="/resume.pdf">
           Download PDF
         </a>
       </p>

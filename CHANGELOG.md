@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.10.0...v1.11.0) (2026-12-30)
+
+### ✨ Features
+
+* **web:** serve resume PDF at /resume.pdf ([f82c949](https://github.com/ayushjaipuriyar/portfolio/commit/f82c949ca1639f8c0448269000e6a068cf80b34f))
+
 ## [1.10.0](https://github.com/ayushjaipuriyar/portfolio/compare/v1.9.1...v1.10.0) (2026-12-19)
 
 ### ✨ Features

@@ -38,7 +38,7 @@ export default function AboutPage() {
     mainEntity: {
       '@type': 'Person',
       name: personal.name,
-      alternateName: 'Ayush',
+      alternateName: personal.alternateNames,
       description: personal.bio,
       url: `${siteUrl}/about`,
       image: `${siteUrl}${personal.avatar}`,

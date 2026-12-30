@@ -6,6 +6,17 @@ import type { PortfolioConfig } from './types/index';
 const portfolioConfig: PortfolioConfig = {
   personal: {
     name: 'Ayush Jaipuriyar',
+    alternateNames: [
+      'Ayush',
+      'Aayush',
+      'Aayush Jaipuriyar',
+      'Ayush Jaipuriya',
+      'Aayush Jaipuriya',
+      'Ayush Jaipuriar',
+      'Aayush Jaipuriar',
+      'Ayush Jaipuria',
+      'Aayush Jaipuria',
+    ],
     tagline: 'Full Stack Software Engineer',
     bio: 'Full stack / backend engineer building multi-tenant, AI-powered products — Express and PostgreSQL services, React Native clients, and Cloudflare Workers at the edge. Currently at Seabuddy, shipping a maritime crew platform used by 3,000 seafarers across 33 shipping companies, from RAG-based document search to a chat system built for ship-scoped communities. Previously cut API latency 45% and automated deployments from ~2 hours to ~10 minutes at Healthtrip.',
     avatar: '/images/avatar.jpg',

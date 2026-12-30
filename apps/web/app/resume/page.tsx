@@ -32,6 +32,7 @@ export default function ResumePage() {
     mainEntity: {
       '@type': 'Person',
       name: personal.name,
+      alternateName: personal.alternateNames,
       jobTitle: personal.tagline,
       description: personal.bio,
       email: personal.email,

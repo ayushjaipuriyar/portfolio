@@ -15,6 +15,7 @@ export interface SocialLinks {
 
 export interface PersonalInfo {
   name: string;
+  alternateNames?: string[];
   tagline: string;
   bio: string;
   avatar: string;
